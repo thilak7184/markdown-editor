@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>✍️ Markdown Editor</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">✍️ Mark<span>down</span></div>
+
+  <div class="toolbar">
+    <button class="tb-btn" data-insert="# ">H1</button>
+    <button class="tb-btn" data-insert="## ">H2</button>
+    <button class="tb-btn" data-insert="### ">H3</button>
+    <button class="tb-btn" data-wrap="**">B</button>
+    <button class="tb-btn" data-wrap="_"><em>I</em></button>
+    <button class="tb-btn" data-wrap="`">Code</button>
+    <button class="tb-btn" data-insert="- ">List</button>
+    <button class="tb-btn" data-insert="> ">Quote</button>
+    <button class="tb-btn" data-insert="[text](url)">Link</button>
+    <button class="tb-btn" data-insert="---&#10;">HR</button>
+  </div>
+
+  <div class="actions">
+    <button class="act-btn btn-clear" id="clearBtn">🗑 Clear</button>
+    <button class="act-btn btn-copy" id="copyBtn">📋 Copy MD</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="pane">
+    <div class="pane-label">📝 Editor</div>
+    <textarea id="editor" class="editor" placeholder="Start writing markdown..."></textarea>
+  </div>
+
+  <div class="divider" id="divider"></div>
+
+  <div class="pane">
+    <div class="pane-label">👁 Preview</div>
+    <div id="preview" class="preview"></div>
+  </div>
+</div>
+
+<div class="statusbar">
+  <span>Words: <b id="wCount">0</b></span>
+  <span>Characters: <b id="cCount">0</b></span>
+  <span>Lines: <b id="lCount">0</b></span>
+</div>
+
+<div class="toast" id="toast">✅ Copied to clipboard!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
